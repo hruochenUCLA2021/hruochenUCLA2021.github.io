@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ruochen Hou | Robotics Research</title>
+  <meta name="description" content="Ruochen Hou is a Ph.D. candidate at UCLA RoMeLa working on dexterous robot learning, humanoid navigation, and robot design.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap nav">
+      <a class="brand" href="index.html">Ruochen Hou</a>
+      <nav aria-label="Main navigation">
+        <a href="#research">Research</a>
+        <a href="publications.html">Publications</a>
+        <a class="nav-cv" href="assets/Ruochen_Hou_CV.pdf">CV <span class="file-type">PDF</span></a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <section class="intro wrap">
+      <p class="eyebrow">UCLA · Robotics and Mechanisms Laboratory</p>
+      <h1>Ruochen Hou</h1>
+      <p class="role">Ph.D. candidate in Mechanical Engineering</p>
+      <div class="intro-bottom">
+        <p>I study how robots learn and execute physical skills, from reproducing human hand contacts to navigating a crowded soccer field. My work combines learning, geometric planning, feedback control, and robot design.</p>
+        <div class="intro-contact">
+          <a class="button" href="assets/Ruochen_Hou_CV.pdf">Read my CV <span class="file-type">PDF</span></a>
+          <a href="mailto:houruochen@ucla.edu">houruochen@ucla.edu</a>
+          <a href="https://scholar.google.com/citations?user=ZAbYJpcAAAAJ&amp;hl=en">Google Scholar</a>
+        </div>
+      </div>
+    </section>
+
+    <div id="research" class="research-nav">
+      <div class="wrap">
+        <a href="#motion-and-sound">Motion &amp; sound</a>
+        <a href="#artemis">Humanoid autonomy</a>
+        <a href="#scan-to-hand">Robot design</a>
+        <a href="#blending-in-time">Trajectory generation</a>
+      </div>
+    </div>
+
+    <div class="wrap research-list">
+      <section id="motion-and-sound" class="project acoustic">
+        <div class="project-copy">
+          <p class="eyebrow">Dexterous robot learning · 2026</p>
+          <h2>Learning contact<br> through motion and sound</h2>
+          <p class="project-lead">Contact sound captures the timing and character of a touch that hand motion alone can miss.</p>
+          <h3>Hear the Contact</h3>
+          <p>I developed an acoustic world model that predicts contact sound from hand–object geometry and an object’s acoustic signature. A planner uses it to retarget human demonstrations to a robot arm and hand, matching both motion and sound through gradient optimization and refinement in physics.</p>
+          <h3>SoundMimic</h3>
+          <p>I extended this approach to a feedback policy trained through learned robot dynamics and the acoustic model. The policy follows motion and recorded sound references on unseen demonstrations, using the robot’s state to correct the wrist and fingers during execution.</p>
+          <div class="paper-links">
+            <a href="https://arxiv.org/abs/2612.09437">Hear the Contact <span>Preprint</span></a>
+            <a href="https://arxiv.org/abs/2612.09444">SoundMimic <span>Preprint</span></a>
+          </div>
+        </div>
+        <figure class="project-media">
+          <a class="image-link" href="assets/contact-hardware.webp" aria-label="Open the hardware demonstration image at full size">
+            <img class="hardware" src="assets/contact-hardware.webp" width="1660" height="1230" alt="Three overlaid poses of the robot hand reproducing nail clicks on a clipboard, bamboo board, and metal tin.">
+          </a>
+          <a class="image-link" href="assets/contact-transfer.webp" aria-label="Open the human demonstration and robot simulation comparison at full size">
+            <img src="assets/contact-transfer.webp" width="1288" height="448" alt="Human demonstrations on three objects above the corresponding retargeted robot motions in simulation.">
+          </a>
+          <figcaption>Hardware execution across three objects, with human demonstrations and simulated retargeting below. Panels from Hear the Contact, Figure 2.</figcaption>
+        </figure>
+      </section>
+
+      <section id="artemis" class="project">
+        <div class="project-copy">
+          <p class="eyebrow">Humanoid autonomy · RoboCup 2024</p>
+          <h2>Planning and localization<br> for ARTEMIS</h2>
+          <p class="project-lead">My navigation and localization work contributed to UCLA RoMeLa’s RoboCup 2024 AdultSize championship.</p>
+          <p>I developed dynamic augmented visibility graphs to plan around opponents while accounting for the cost of turning. Collision-free MPC tracks the path, balancing obstacle avoidance with the robot’s motion limits under noisy state estimates.</p>
+          <p>For localization, I developed iterative landmark matching, which alternates landmark assignment and pose estimation with outlier rejection. I also co-developed CLAP, which recovers pose by clustering hypotheses from pairs of field features, making localization robust to ambiguous matches and false detections.</p>
+          <div class="paper-links">
+            <a href="https://doi.org/10.1109/ICRA55743.2025.11128033">Planning &amp; MPC <span>ICRA 2025</span></a>
+            <a href="https://doi.org/10.1109/UR69537.2026.11626739">Landmark matching <span>UR 2026</span></a>
+            <a href="https://doi.org/10.1109/Humanoids65713.2025.11203194">CLAP <span>Humanoids 2025 · Equal first author</span></a>
+          </div>
+          <details class="related">
+            <summary>Related work and system papers</summary>
+            <p>I generalized CLAP to 3D localization and image alignment, connecting geometric hypothesis clustering with RANSAC and Hough transforms.</p>
+            <ul>
+              <li><a href="https://arxiv.org/abs/2509.13605">CLAP generalization</a></li>
+              <li><a href="https://doi.org/10.1002/aisy.70594">ARTEMIS system paper · Equal first author</a></li>
+              <li><a href="https://doi.org/10.1007/978-3-031-85859-8_43">RoboCup 2024 champions guide</a></li>
+            </ul>
+          </details>
+        </div>
+        <figure class="project-media">
+          <a class="image-link" href="assets/artemis-planning.png" aria-label="Open the full planning figure">
+            <img src="assets/artemis-match.webp" width="724" height="505" loading="lazy" alt="ARTEMIS, wearing red, follows a path around an opponent toward the ball in the RoboCup 2024 championship match.">
+          </a>
+          <a class="image-link diagram" href="assets/clap-clusters.webp" aria-label="Open the CLAP pose-clustering figure at full size">
+            <img src="assets/clap-clusters.webp" width="858" height="438" loading="lazy" alt="Pose hypotheses from landmark pairs form two dense clusters on the symmetric soccer field.">
+          </a>
+          <figcaption>ARTEMIS navigating in the final, and CLAP’s pose hypotheses clustering on a symmetric field. Planning paper, Figure 1(a), and CLAP, Figure 4.</figcaption>
+        </figure>
+      </section>
+
+      <section id="raven" class="project">
+        <div class="project-copy">
+          <p class="eyebrow">Learning and model predictive control · IROS 2026</p>
+          <h2>RAVEN</h2>
+          <p class="project-lead">Learning how to adapt a geometric planner to control delay and uncertainty.</p>
+          <p>I combined reinforcement learning with visibility-graph planning and MPC. An RL meta-policy adjusts the obstacle radii used to construct the graph, changing the path’s clearance and topology. MPC then tracks the path with explicit motion and obstacle constraints.</p>
+          <p>The framework was evaluated under simulated delay and noise and deployed on a Booster T1 humanoid. It builds on my ARTEMIS planning work.</p>
+          <div class="paper-links">
+            <a href="https://doi.org/10.1109/IROS61738.2026.11776277">RAVEN <span>IROS 2026</span></a>
+          </div>
+        </div>
+        <figure class="project-media">
+          <a class="image-link" href="assets/raven.webp" aria-label="Open the RAVEN hardware experiment image">
+            <img src="assets/raven.webp" width="1312" height="1050" loading="lazy" alt="Booster T1 navigating around obstacles, with paths and adaptive obstacle regions overlaid.">
+          </a>
+          <figcaption>RAVEN on the Booster T1. The overlaid obstacle regions adapt with the RL policy. Figure 1.</figcaption>
+          <details class="figure-detail">
+            <summary>How obstacle geometry changes the path</summary>
+            <a href="assets/raven-geometry.webp"><img src="assets/raven-geometry.webp" width="880" height="748" loading="lazy" alt="Four examples showing how changing obstacle inflation alters visibility-graph routes."></a>
+            <p>Changing the planning radii changes the available routes. RAVEN, Figure 3.</p>
+          </details>
+        </figure>
+      </section>
+
+      <section id="phonebot" class="project">
+        <div class="project-copy">
+          <p class="eyebrow">Accessible humanoid platforms · 2026</p>
+          <h2>PhoneBot</h2>
+          <p class="project-lead">A compact humanoid that reuses a smartphone for sensing and computation.</p>
+          <p>I developed an open 13-DoF platform with torque-aware reinforcement learning for low-cost actuators. Left–right mirroring during training improves gait symmetry and balances joint loading. Learned policies support walking, stand-up recovery, and camera heading control.</p>
+          <p>An Android application integrates the phone’s IMU, onboard policy inference, and vision. The system was tested on four old or low-cost smartphones.</p>
+          <div class="paper-links">
+            <a href="https://arxiv.org/abs/2610.08737">PhoneBot <span>Preprint</span></a>
+            <a href="https://phonebot.dev">Project website</a>
+          </div>
+        </div>
+        <figure class="project-media phone-media">
+          <a class="image-link" href="assets/phone-walk.webp" aria-label="Open the PhoneBot walking sequence">
+            <img src="assets/phone-walk.webp" width="570" height="344" loading="lazy" alt="Successive positions of PhoneBot walking on a wooden floor.">
+          </a>
+          <a class="image-link" href="assets/phone-standup.webp" aria-label="Open the PhoneBot stand-up sequence">
+            <img src="assets/phone-standup.webp" width="860" height="260" loading="lazy" alt="PhoneBot recovering from a face-down pose to standing in five stages.">
+          </a>
+          <figcaption>Walking and stand-up recovery on the physical robot. Figure 6(a, c).</figcaption>
+        </figure>
+      </section>
+
+      <section id="scan-to-hand" class="project">
+        <div class="project-copy">
+          <p class="eyebrow">Personalized robot design · CoRL workshop 2026</p>
+          <h2>Scan-to-Hand</h2>
+          <p class="project-lead">From an individual hand scan to a functional, tendon-driven robot hand.</p>
+          <p>I developed a pipeline that fits hand geometry, constructs a 20-DoF mechanism, and integrates scan-shaped links while preserving bearings, tendon passages, and joint clearance. Constrained optimization routes forty tendon passages through the palm.</p>
+          <p>The fabricated prototype supports ongoing studies of how matching robot morphology to the demonstrator affects learning from human demonstrations.</p>
+          <div class="paper-links">
+            <a href="https://openreview.net/forum?id=8aXwkwmlaB">Scan-to-Hand <span>CoRL Dexterous Manipulation Workshop · Poster</span></a>
+          </div>
+        </div>
+        <figure class="project-media hand-media">
+          <div class="hand-stages">
+            <figure><a href="assets/hand-scan.webp"><img src="assets/hand-scan.webp" width="622" height="741" loading="lazy" alt="Original human hand surface scan."></a><figcaption>Surface scan</figcaption></figure>
+            <figure><a href="assets/hand-design.webp"><img src="assets/hand-design.webp" width="622" height="741" loading="lazy" alt="Generated tendon-driven CAD assembly."></a><figcaption>Generated design</figcaption></figure>
+            <figure><a href="assets/hand-prototype.webp"><img src="assets/hand-prototype.webp" width="622" height="741" loading="lazy" alt="Printed and assembled personalized hand prototype."></a><figcaption>Built prototype</figcaption></figure>
+          </div>
+          <figcaption>Scan, generated assembly, and fabricated hand from Figure 1. Geometry is personalized while functional mechanical interfaces are preserved.</figcaption>
+        </figure>
+      </section>
+
+      <section id="blending-in-time" class="project">
+        <div class="project-copy">
+          <p class="eyebrow">Trajectory generation · 2026</p>
+          <h2>Blending in Time</h2>
+          <p class="project-lead">Reaching via-points on schedule with continuous velocity and acceleration.</p>
+          <p>I derived a local, closed-form time-law that preserves monotone progress along a path for prescribed arrival times. The construction extends from interpolating splines to curvature-continuous paths without computing arc length.</p>
+          <p>The analysis establishes C² motion and explicit bounds on speed, acceleration, and jerk. Changing a via-point time affects only neighboring segments.</p>
+          <div class="paper-links">
+            <a href="assets/Blending_in_Time.pdf">Read preprint <span>PDF</span></a>
+          </div>
+          <p class="status-note">SSRN public listing pending.</p>
+        </div>
+        <figure class="project-media math-media">
+          <a class="image-link" href="assets/blending-in-time-figure.png" aria-label="Open the trajectory and time-law figure at full size">
+            <img src="assets/blending-in-time-figure.png" width="1536" height="750" loading="lazy" alt="A path through seven via-points beside a monotone time-law that reaches each point at its prescribed time.">
+          </a>
+          <figcaption>A fixed path and its time-law. Equally timed samples are closer together where the motion slows. Figure 1.</figcaption>
+        </figure>
+      </section>
+      <div class="all-publications">
+        <p>Journal articles, conference papers, workshop papers, and preprints.</p>
+        <a href="publications.html">Browse all publications</a>
+      </div>
+    </div>
+
+    <section class="background">
+      <div class="wrap background-grid">
+        <div>
+          <h2>Education</h2>
+          <div class="education-entry"><h3>University of California, Los Angeles</h3><p>Ph.D. candidate, Mechanical Engineering · 2021–present<br>M.S., Mechanical Engineering · 2023</p></div>
+          <div class="education-entry"><h3>University of Michigan, Ann Arbor</h3><p>M.S., Electrical and Computer Engineering · 2021<br>Specialization in control systems</p></div>
+        </div>
+        <div>
+          <h2>Team achievements</h2>
+          <div class="education-entry"><h3>RoboCup 2024 AdultSize champions</h3><p>UCLA RoMeLa / ARTEMIS<br>Contributed planning and localization methods.</p></div>
+          <div class="education-entry"><h3>IEEE Humanoids 2023 locomotion competition</h3><p>UCLA RoMeLa / ARTEMIS<br>First place in Free Walk, second in Obstacle Walk.</p></div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap footer">
+    <a class="brand" href="index.html">Ruochen Hou</a>
+    <a href="mailto:houruochen@ucla.edu">houruochen@ucla.edu</a>
+    <a href="https://scholar.google.com/citations?user=ZAbYJpcAAAAJ&amp;hl=en">Google Scholar</a>
+    <a href="assets/Ruochen_Hou_CV.pdf">CV</a>
+  </footer>
+</body>
+</html>
